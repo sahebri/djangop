@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <div class="navbar">
+        <div>Dashboard</div>
+        <div>
+            Hello, {{ request.user.username}}
+            <a href="/logout/">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <h2>My To-Do List</h2>
+        {% for task in tasks %}
+        {% if task.image %}
+        <img src="{{ task.image.url }}" width="150">
+        {% endif %}
+        {% endfor %}
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Enter task">
+            <button type="submit">ADD Task</button>
+        </form>
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <span style="{% if task.completed %}text-decoration: line-through; color: gray;{% endif %}">
+                    {{task.title}}
+                </span>
+                <div>
+                    <a href="/complete/{{ task.id }}/">
+                        <button>Complete</button>
+                    </a>
+                </div>
+
+
+
+                <a href="/delete/{{task.id}}/">
+                    <button class="delete">X</button>
+                </a>
+            </li>
+            {% empty %}
+            <p>No Tasks yet</p>
+            {%endfor%}
+        </ul>
+    </div>
+</body>
+
+</html>
